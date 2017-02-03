@@ -3,8 +3,8 @@
 
 ## Sequence Diagram
 * [Store Result](#store-result)
-* [ Store State](# store-state)
-* [ Finalize Execution](# finalize-execution)
+* [ Store State](#store-state)
+* [ Finalize Execution](#finalize-execution)
 
 ### Store Result
 ![Store_Result](/uploads/493eda3e4905c127a35062c879dfc4e6/Store_Result.jpg)
