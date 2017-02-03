@@ -1,17 +1,17 @@
 # Execution DataService for Compass Test Automation
 [Readme](https://git.sami.int.thomsonreuters.com/compass/cta-app-executiondataservice/blob/master/README.md) | [Rest API](restapi) | [DataModel](datamodel) | [DataContract](datacontract) | [Document](document) | [Sequence Diagrams](sequencdiagram)
 
-# Execution Data Contracts
+## Execution Data Contracts
 
-## Input
+### Input
 * [Create a State](#create-a-state)
 * [Create a Result](#create-a-result)
 
-## Output
+### Output
 * [Instance update event](#instance-update-event)
 * [Notification event](#notification-event)
 
-### Create a State:
+#### Create a State:
 Contract: 
 ```javascript
 {
@@ -45,7 +45,7 @@ Example:
 }
 ```
 
-## Create a Result:
+### Create a Result:
 Contract: 
 ```javascript
 {
@@ -81,7 +81,7 @@ Example:
 }
 ```
 
-### Instance Update Event:
+#### Instance Update Event:
 Contract: 
 ```javascript
 {
