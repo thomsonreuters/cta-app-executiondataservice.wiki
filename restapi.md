@@ -1,6 +1,9 @@
-# Execution Data Service Application Program Interface
+# Instance DataService for Compass Test Automation
+[Readme](https://git.sami.int.thomsonreuters.com/compass/cta-app-executiondataservice/blob/master/README.md) | [Rest API](restapi) | [DataModel](datamodel) | [DataContract](datacontract) | [Document](document) | [Sequence Diagrams](sequencdiagram)
 
-#### Rest API
+## Execution Data Service Application Program Interface
+
+### Rest API
 * [Create an Execution](#create-an-execution)
 * [Find an Execution by Id](#find-an-execution-by-id)
 * [Update an Execution](#update-an-execution)
