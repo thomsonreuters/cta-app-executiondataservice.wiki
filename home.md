@@ -1,4 +1,4 @@
-Execution DataService Wiki
+Execution Data Service Wiki
 ====
  Our open source community's Wiki focuses on answering your questions about learning to code and make you more understand in CTA-OSS. We also cover in detail our:
 
@@ -19,5 +19,5 @@ A [Sequence Diagrams](sequencediagram) is an interaction diagram that shows how 
 
 
 ------
-Back to [Job Manager's GitLab](https://git.sami.int.thomsonreuters.com/compass/cta-app-executiondataservice/blob/master/README.md)
-This code is running live at [CTA-OSS.com](https://www.). We also have [CTA Central Document](https://git.sami.int.thomsonreuters.com/compass/cta) 
+Back to [ExecutionDataService's GitLab](https://git.sami.int.thomsonreuters.com/compass/cta-app-executiondataservice)
+We also have [CTA Central Document](https://git.sami.int.thomsonreuters.com/compass/cta) 
