@@ -1,244 +1,163 @@
-# Instance DataService for Compass Test Automation
-[Readme](https://git.sami.int.thomsonreuters.com/compass/cta-app-executiondataservice/blob/master/README.md) | [Rest API](restapi) | [DataModel](datamodel) | [DataContract](datacontract) | [Document](document) | [Sequence Diagrams](sequencdiagram)
+FORMAT: 1A
+HOST: http://localhost:3010
 
-## Execution Data Service Application Program Interface
+# cta-app-executiondataservice
 
-### Rest API
-* [Create an Execution](#create-an-execution)
-* [Find an Execution by Id](#find-an-execution-by-id)
-* [Update an Execution](#update-an-execution)
-* [Delete an Execution](#delete-an-execution)
-* [Cancel an Execution](#cancel-an-execution)
-* [Timeout an Execution](#timeout-an-execution)
-* [Create a Result](#create-a-result)
-* [Create a State](#create-a-state)
+Execution Data Service (EDS) api allowing users to manage execution.
 
-#### Create an [Execution](DATAMODEL.md) 
-**Request**
-```ruby
-POST /executions
-{
-  "scenarioId" : "580dd766810970de88fe7201",
-  "userId" : "580dd766810970de88fe7202",
-  "requestTimestamp": 1478071735679,
-  "pendingTimeout": 360000,
-  "runningTimeout": 360000,
-  "commandsCount" : 1,
-  "state" : "pending",
-  "instances": []
-}
-```
+# Group Executions [/eds/executions]
 
-**Response**
-```ruby
-201
-{
-  "id": "581995b77a784529a0f5eadb",
-  "scenarioId": "580dd766810970de88fe7201",
-  "userId": "580dd766810970de88fe7202",
-  "requestTimestamp": 1478071735679,
-  "updateTimestamp": null,
-  "completeTimestamp": null,
-  "pendingTimeout": 360000,
-  "runningTimeout": 360000,
-  "pendingTimeoutScheduleId": "581995b75c29260e30ff5a6f",
-  "result": null,
-  "ok": 0,
-  "partial": 0,
-  "inconclusive": 0,
-  "failed": 0,
-  "resultsCount": 0,
-  "instances": [],
-  "commandsCount": 1,
-  "state": "pending",
-  "cancelDetails": null
-}
-```
+## Executions
 
-#### Find a schedule by Id
-**Request**
-```ruby
-GET /executions/:id
-```
-**Response**
-```ruby
-200
-{
-  "id": "581995b77a784529a0f5eadb",
-  "scenarioId": "580dd766810970de88fe7201",
-  "userId": "580dd766810970de88fe7202",
-  "requestTimestamp": 1478071735679,
-  "updateTimestamp": null,
-  "completeTimestamp": null,
-  "pendingTimeout": 360000,
-  "runningTimeout": 360000,
-  "pendingTimeoutScheduleId": "581995b75c29260e30ff5a6f",
-  "pendingTimestamp": 1478072095679,
-  "result": null,
-  "ok": 0,
-  "partial": 0,
-  "inconclusive": 0,
-  "failed": 0,
-  "resultsCount": 0,
-  "instances": [],
-  "commandsCount": 1,
-  "state": "pending",
-  "cancelDetails": null
-}
-```
+### List All Executions [GET /eds/executions{?limit,offset}]
 
-#### Update an Execution
-**Request**
-```ruby
-PATCH /executions/:id
-{
-  "scenarioId": "580dd766810970de88fe7203"
-}
-```
-**Response**
-```ruby
-200
-{
-  "id": "581995b77a784529a0f5eadb",
-  "scenarioId": "580dd766810970de88fe7203",
-  "userId": "580dd766810970de88fe7202",
-  "requestTimestamp": 1478071735679,
-  "updateTimestamp": null,
-  "completeTimestamp": null,
-  "pendingTimeout": 360000,
-  "runningTimeout": 360000,
-  "pendingTimeoutScheduleId": "581995b75c29260e30ff5a6f",
-  "pendingTimestamp": 1478072095679,
-  "result": null,
-  "ok": 0,
-  "partial": 0,
-  "inconclusive": 0,
-  "failed": 0,
-  "resultsCount": 0,
-  "instances": [],
-  "commandsCount": 1,
-  "state": "pending",
-  "cancelDetails": null
-}
-```
++ Parameters
+    + limit: `2` (number, optional) - Maximun number of executions to retrieve.
+        + Default: `20`
+    + offset: `0` (number, optional) - Starting record order.
+        + Default: `0`
 
-#### Delete an Execution
-**Request**
-```ruby
-DELETE /executions/:id
-```
-**Response**
-```ruby
-200
-{
-  "id": "581995b77a784529a0f5eadb",
-  "scenarioId": "580dd766810970de88fe7203",
-  "userId": "580dd766810970de88fe7202",
-  "requestTimestamp": 1478071735679,
-  "updateTimestamp": null,
-  "completeTimestamp": null,
-  "pendingTimeout": 360000,
-  "runningTimeout": 360000,
-  "pendingTimeoutScheduleId": "581995b75c29260e30ff5a6f",
-  "pendingTimestamp": 1478072095679,
-  "result": null,
-  "ok": 0,
-  "partial": 0,
-  "inconclusive": 0,
-  "failed": 0,
-  "resultsCount": 0,
-  "instances": [],
-  "commandsCount": 1,
-  "state": "pending",
-  "cancelDetails": null
-}
-```
 
-#### Cancel an Execution
-**Request**
-```ruby
-POST /executions/:id/actions
-{
-  "action" : "cancel"
-}
-```
++ Response 200 (application/json)
+    + Attributes (array)
+        + (Execution object)
 
-**Response**
-```ruby
-200
-{
-  // response from JMS Cancel API
-}
-```
+    
+### Create a new execution [POST /eds/executions]
 
-#### Timeout an Execution
-**Request**
-```ruby
-POST /executions/:id/actions
-{
-  "action" : "timeout"
-}
-```
++ Request 
+    + Attributes
+        + scenarioId: `580dd766810970de88fe7201` (string, required)
+        + userId: `580dd766810970de88fe7202` (string, required)
+        + requestTimestamp: `1478071735679` (number, required)
 
-**Response**
-```ruby
-200
-{
-  // response from JMS Timeout API
-}
-```
++ Response 201 
+    + Attributes (array)
+        + (Execution object)
 
-#### Create a [Result](DATAMODEL.md)
-**Request**
-```ruby
-POST /results
-{
-  "executionId": "57c7edbc327a06452c50c984",
-  "testId": "57bc0db530b0d82a183ceb91",
-  "timestamp": 10,
-  "status": "failed",
-  "index": 1,
-  "hostname": "mymachine"
-}
-```
-**Response**
-```ruby
-201
-{
-  "id": "5819a08d7a784529a0f5eae2",
-  "executionId": "57c7edbc327a06452c50c984",
-  "testId": "57bc0db530b0d82a183ceb91",
-  "timestamp": 10,
-  "status": "failed",
-  "index": 1,
-  "hostname": "mymachine"
-}
-```
+### Find an execution by id [GET /eds/executions/{id}]
 
-#### Create a [State](DATAMODEL.md)
-**Request**
-```ruby
-POST /states
-{
-  "executionId": "57c7edbc327a06452c50c984",
-  "timestamp": 10,
-  "status": "finished",
-  "index": 1,
-  "hostname": "mymachine"
-}
-```
-**Response**
-```ruby
-201
-{
-  "id": "5819a08d7a784529a0f5eae2",
-  "executionId": "57c7edbc327a06452c50c984",
-  "timestamp": 10,
-  "status": "finished",
-  "index": 1,
-  "hostname": "mymachine"
-}
-```
++ Parameters
+    + id: `58ca8aa67ee39200100fe65b` (string) - Execution id
+
++ Response 200
+    + Attributes (Execution object)
+    
+### Update an execution by id [PATCH /eds/executions/{id}]
+
++ Parameters
+    + id: `58ca8aa67ee39200100fe65b` (string) - Execution id
+
++ Response 200
+    + Attributes (Execution object)
+    
+### Delete an execution by id [DELETE /eds/executions/{id}]
+
++ Parameters
+    + id: `58ca8aa67ee39200100fe65b` (string) - Execution id
+
++ Response 200
+    + Attributes (Execution object)
+    
+## Execution Action [/eds/executions/{id}/actions]
+
++ Parameters
+    + id: `58ca8aa67ee39200100fe65b` (string) - Execution id
+    
+### Cancel or Timeout an execution [POST]
+
++ Attributes (object)
+    + action: `cancel, timeout` (string, required)
+
++ Response 200
+    
+
+## Results [/eds/results]
+
+### Create a result [POST]
+
++ Attributes (Result object)
+
++ Response 201
+    + Attributes (Result object)
+
+
+### Get results [GET]
+
++ Response 200
+    + Attributes (array[Result object])
+    
+## States [/eds/states]
+
+### Create a state [POST]
+
++ Attributes ( State object)
+
++ Response 201
+    + Attributes (State object)
+
+### Get states [GET]
+
++ Response 200
+    + Attributes (array[State object])
 
 
 
+# Data Structures
+
+## Execution object (object)
++ id: `58ca8aa67ee39200100fe65b` (string, required) - Executions id
++ scenarioId: `5848e4e4f6523cbab4d2d4e5` (string, required) - Scenario id
++ userId: `5848e4e4f6523cbab4d2d4e5` (string, required) - User id
++ requestTimestamp: `1489668774598` (number, nullable)
++ updateTimestamp: `1489668775076` (number, nullable)
++ completeTimestamp: `1489668775089` (number, nullable)
++ pendingTimeout: `300000` (number) - executon pending timeout in second.
++ runningTimeout: `300000` (number) - executon running timeout in second.
++ pendingTimeoutScheduleId: `58ca8aa6de565f00117f67a4` (string)
++ result: `ok`, `partial`, `inconclusive`, `failed` (enum)
++ ok: `2` (number)
++ partial: `0` (number)
++ inconclusive: `0` (number)
++ failed: `0` (number)
++ resultsCount: `7` (number)
++ instances (array)
+    + (object)
+        + id: `58ca8aa67ee39200100fe65b` (string) - instance's id
+        + hostname: `agt-docker` (string)
+        + ip: `172.24.0.5` (string)
+        + properties (object)
+            + platform: `linux` (string)
+            + hostname: `agt-docker` (string)
+        + executionId
+        + state
++ commandsCount: `1` (number)
++ state: `finished` (string)
++ cancelDetails (string, nullable)
+
+## Result object (object)
++ id: `58ca89db7ee39200100fe64e` (string, required) - Result id
++ executionId: `58ca89da7ee39200100fe645` (string, required) - Execution id
++ testId: `57e0e3ff7f256e3368cc4ecc` (string, required) - Test id
++ timestamp: `1489668571470` (number, required) - created timestamp
++ status: `ok`, `partial`, `inconclusive`, `failed` (enum, required) - result status
++ index: `7` (number, required) - result index
++ ip: `172.24.0.5` (string, required) - Test instance ip address
++ hostname: `agt-docker` (string, required) - Test instance hostname
++ type (string, nullable) - Status Type
++ name (string, nullable) 
++ description (string, nullable) 
++ screenshot (string, nullable) 
++ attachment (string, nullable)
++ build (string, nullable)
++ custom (string, nullable)
+
+## State object (object)
++ id: `58ca89db7ee39200100fe64e` (string, required) - State id
++ executionId: `58ca89da7ee39200100fe645` (string, required) - Execution id
++ testId: `57e0e3ff7f256e3368cc4ecc` (string, required) - Test id
++ timestamp: `1489668571470` (number, required) - created timestamp
++ status: `pending`, `running`, `finished`, `canceled`, `timeout` (enum, required) - State status
++ index: `7` (number, required) - state index
++ ip: `172.24.0.5` (string, required) - Test instance ip address
++ hostname: `agt-docker` (string, required) - Test instance hostname
